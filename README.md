@@ -1,97 +1,43 @@
-# breathe-esg
+# ESG Data Pipeline Backend (Breathe ESG Assignment)
 
-A Django + React application for Environmental, Social, and Governance (ESG) analysis and reporting.
+## Overview
 
-## Project Structure
+This project implements a backend system for ingesting, normalizing, validating, and reviewing ESG (Environmental, Social, Governance) data from multiple real-world sources such as SAP, Utility systems, and Travel platforms.
 
-```
-breathe-esg/
-├── backend/              ← Django project
-│   ├── manage.py
-│   ├── requirements.txt
-│   ├── config/           ← Main Django project settings
-│   │   ├── settings.py
-│   │   ├── urls.py
-│   │   ├── asgi.py
-│   │   └── wsgi.py
-│   ├── core/             ← Main app
-│   │   ├── models.py     ← Database models
-│   │   ├── views.py      ← API views
-│   │   ├── serializers.py ← DRF serializers
-│   │   ├── urls.py
-│   │   └── admin.py
-│   └── db.sqlite3
-│
-├── frontend/             ← React app
-│   ├── src/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   ├── App.js
-│   │   └── index.js
-│
-├── docs/                 ← Documentation
-│   ├── MODEL.md          ← Data model & schema
-│   ├── DECISIONS.md      ← Architecture decisions
-│   ├── TRADEOFFS.md      ← Design tradeoffs
-│   └── SOURCES.md        ← References & sources
-│
-└── README.md
-```
+The system is designed to handle realistic data formats, apply emission calculations, detect anomalies, and enable analyst review workflows before data is finalized for audit.
 
-## Getting Started
+---
 
-### Backend Setup
+## Key Features
 
-```bash
-cd backend
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-pip install -r requirements.txt
-python manage.py migrate
-python manage.py runserver
-```
+### 🔌 Data Ingestion
 
-API will be available at `http://localhost:8000/api/`
+* SAP (Fuel / Procurement data via CSV-like input)
+* Utility (Electricity usage data)
+* Travel (Flight / transport data via JSON)
 
-### Frontend Setup
+### 🔄 Data Normalization
 
-```bash
-cd frontend
-npm install
-npm start
-```
+* Converts heterogeneous input formats into a unified schema (`NormalizedRecord`)
+* Standardizes units (liters, kWh, km)
 
-Application will be available at `http://localhost:3000/`
+### 🌍 Emission Calculations
 
-## Development
+* Applies emission factors:
 
-### Backend Development
-- Models are defined in `backend/core/models.py`
-- API views in `backend/core/views.py`
-- Serializers in `backend/core/serializers.py`
-- Routes in `backend/core/urls.py`
+  * Fuel → 2.68 kg CO₂ / liter
+  * Electricity → 0.82 kg CO₂ / kWh
+  * Travel → 0.15 kg CO₂ / km
 
-### Frontend Development
-- Components in `frontend/src/components/`
-- Pages in `frontend/src/pages/`
-- Main app logic in `frontend/src/App.js`
+### ⚠️ Anomaly Detection
 
-## Documentation
+* Automatically flags:
 
-See the `docs/` folder for detailed information:
-- **MODEL.md** - Database schema and data models
-- **DECISIONS.md** - Architecture and design decisions
-- **TRADEOFFS.md** - Design tradeoffs and alternatives
-- **SOURCES.md** - References and external resources
+  * Zero values
+  * Unusually high values
 
-## Features
+### 👨‍💼 Review Workflow
 
-- [ ] User authentication
-- [ ] ESG data management
-- [ ] Dashboard & reporting
-- [ ] API endpoints
-- [ ] Frontend UI
+* Each record goes through:
 
-## License
-
-[Add your license here]
+  * Pending → Approved /
